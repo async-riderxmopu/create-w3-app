@@ -1,5 +1,7 @@
-import { type AppType } from "next/dist/shared/lib/utils";
+import { type AppType } from "next/app";
 import { Geist } from "next/font/google";
+
+import { Providers } from "../components/provider/privy-provider";
 
 import "~/styles/globals.css";
 
@@ -9,9 +11,11 @@ const geist = Geist({
 
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <div className={geist.className}>
-      <Component {...pageProps} />
-    </div>
+    <Providers>
+      <div className={geist.className}>
+        <Component {...pageProps} />
+      </div>
+    </Providers>
   );
 };
 
