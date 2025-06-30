@@ -2,6 +2,8 @@
 
 import { PrivyProvider } from "@privy-io/react-auth";
 
+import { privyConfig } from "~/config/privy";
+
 function getPrivyAppId(): string {
   const privyAppId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
   if (!privyAppId) {
@@ -13,16 +15,7 @@ function getPrivyAppId(): string {
 const privyAppId = getPrivyAppId();
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <PrivyProvider
-      appId={privyAppId}
-      config={{
-        embeddedWallets: {
-          ethereum: {
-            createOnLogin: "users-without-wallets",
-          },
-        },
-      }}
-    >
+    <PrivyProvider appId={privyAppId} config={privyConfig}>
       {children}
     </PrivyProvider>
   );
