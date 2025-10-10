@@ -12,8 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -29,10 +28,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Build package
+      - name: Build
         run: pnpm build
 
-      # 🧩 Check if this version is already on npm
       - name: Check if version already exists on npm
         id: check
         run: |
@@ -42,7 +40,7 @@ jobs:
           echo "PACKAGE_VERSION=$PACKAGE_VERSION"
           echo "version=$PACKAGE_VERSION" >> $GITHUB_OUTPUT
 
-          NPM_VERSIONS=$(npm view $PACKAGE_NAME versions --json || echo "[]")
+          NPM_VERSIONS=$(npm view $PACKAGE_NAME versions --json)
           echo "Published versions: $NPM_VERSIONS"
 
           if echo "$NPM_VERSIONS" | grep -q "\"$PACKAGE_VERSION\""; then
@@ -58,23 +56,19 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_ENV: production
+          NODE_ENV: "production"
 
       - name: Extract latest changelog entry
+        if: steps.check.outputs.publish_needed == 'true'
         run: |
-          if [ -f CHANGELOG.md ]; then
-            awk '/^## /{if (p) exit; p=1} p' CHANGELOG.md > LATEST_CHANGELOG.md
-          else
-            echo "No CHANGELOG.md found." > LATEST_CHANGELOG.md
-          fi
+          awk '/^## /{if (p) exit; p=1} p' CHANGELOG.md > LATEST_CHANGELOG.md
 
       - name: Create GitHub Release
-        if: always()
+        if: steps.check.outputs.publish_needed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "v${{ steps.check.outputs.version }}"
           name: "Release v${{ steps.check.outputs.version }}"
           body_path: LATEST_CHANGELOG.md
-          make_latest: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
