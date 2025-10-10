@@ -15,7 +15,7 @@
 
 <a href="https://www.youtube.com/watch?v=CZv-5CdINIo" target="_blank">
   <p align="center">
-    <img src="https://raw.githubusercontent.com/gopiinho/create-w3-app/main/logo/thumbnail.png" alt="Video thumbnail of Theo with an indecipherable expression on his face" width="320" />
+    <img src="https://raw.githubusercontent.com/gopiinho/create-w3-app/main/logo/thumbnail.png" alt="Thumbnail of create-w3-app demo" width="320" />
   </p>
 </a>
 
