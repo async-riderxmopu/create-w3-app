@@ -1,5 +1,11 @@
 # create-w3-app
 
+## 0.7.0
+
+### Minor Changes
+
+- Updates packages to latest version
+
 ## 0.6.0
 
 ### Minor Changes
